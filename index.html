@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JRL Research Journal · Volume 01</title>
+  <meta name="description" content="Juwon Research Laboratory — Accessible Science. Circular Future.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <a href="#page-1" class="brand" aria-label="JRL home">
+      <strong>JRL</strong>
+      <span>JUWON RESEARCH<br>LABORATORY</span>
+    </a>
+    <nav class="topnav">
+      <span>VOLUME 01</span>
+      <button class="lang active" data-lang="ko">KO</button>
+      <i>/</i>
+      <button class="lang" data-lang="en">EN</button>
+      <button id="indexBtn" class="index-btn">INDEX</button>
+    </nav>
+  </header>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button id="closeDrawer">CLOSE</button>
+    <ol>
+      <li><a href="#page-1"><span>01</span>Cover</a></li>
+      <li><a href="#page-2"><span>02</span>Where Everything Began</a></li>
+      <li><a href="#page-3"><span>03</span>One Question Led to Another</a></li>
+      <li><a href="#page-4"><span>04</span>Plastic Density Classification</a></li>
+      <li><a href="#page-5"><span>05</span>An Idea Born from the Experiment</a></li>
+    </ol>
+  </aside>
+  <div class="shade" id="shade"></div>
+
+  <main>
+    <!-- PAGE 01 -->
+    <section id="page-1" class="page cover">
+      <div class="cover-photo">
+        <img src="assets/cover_lab.jpg" alt="실험실에서 탐구하는 학생 연구자">
+        <span class="photo-index">01 / 05</span>
+      </div>
+      <div class="cover-copy">
+        <p class="kicker">RESEARCH JOURNAL · VOLUME 01</p>
+        <div class="cover-mark">JRL</div>
+        <p class="full-name">Juwon Research Laboratory</p>
+        <h1>Accessible Science.<br><em>Circular Future.</em></h1>
+        <p class="mission"
+           data-ko="누구나 자원순환에 참여할 수 있도록<br>단순하고 활용 가능한 기술을 연구합니다."
+           data-en="Developing simple and practical technologies<br>that make resource circulation possible for everyone.">
+           누구나 자원순환에 참여할 수 있도록<br>단순하고 활용 가능한 기술을 연구합니다.
+        </p>
+        <div class="cover-meta">
+          <span>2023—2026</span>
+          <span>Questions · Experiments · Failures · Growth</span>
+        </div>
+        <a class="scroll-cue" href="#page-2"><span></span>SCROLL TO BEGIN</a>
+      </div>
+    </section>
+
+    <!-- PAGE 02 -->
+    <section id="page-2" class="page origin">
+      <div class="page-number">02</div>
+      <div class="origin-image reveal">
+        <img src="assets/origin_presentation.png" alt="울산청소년환경문화제 발표 장면">
+        <p data-ko="울산청소년환경문화제 · 첫 환경 문제 발표"
+           data-en="Ulsan Youth Environmental Culture Festival · My first environmental presentation">
+           울산청소년환경문화제 · 첫 환경 문제 발표
+        </p>
+      </div>
+      <div class="origin-copy reveal">
+        <p class="eyebrow" data-ko="모든 것의 시작" data-en="WHERE EVERYTHING BEGAN">모든 것의 시작</p>
+        <h2 data-ko="처음부터 연구자가<br>되고 싶었던 것은 아니었다."
+            data-en="I did not begin<br>by wanting to be a researcher.">
+            처음부터 연구자가<br>되고 싶었던 것은 아니었다.
+        </h2>
+        <p class="body-copy"
+           data-ko="플라스틱 쓰레기로 어려움을 겪는 필리핀과 베트남의 모습을 조사하면서, 우리가 버린 물질이 다른 지역의 환경과 삶에 부담이 될 수 있다는 사실을 알게 되었다. 문제를 이해하는 것만으로는 부족했다. 직접 확인하고, 작게라도 해결 방법을 찾아보고 싶었다."
+           data-en="While studying plastic waste problems in the Philippines and Vietnam, I learned that materials discarded here could burden environments and lives elsewhere. Understanding the problem was not enough. I wanted to test it myself and search for even a small solution.">
+           플라스틱 쓰레기로 어려움을 겪는 필리핀과 베트남의 모습을 조사하면서, 우리가 버린 물질이 다른 지역의 환경과 삶에 부담이 될 수 있다는 사실을 알게 되었다. 문제를 이해하는 것만으로는 부족했다. 직접 확인하고, 작게라도 해결 방법을 찾아보고 싶었다.
+        </p>
+        <blockquote>
+          <span data-ko="돌아보면 나는 프로젝트를 모은 것이 아니라," data-en="Looking back, I was not collecting projects.">돌아보면 나는 프로젝트를 모은 것이 아니라,</span>
+          <strong data-ko="질문을 모으고 있었다." data-en="I was collecting questions.">질문을 모으고 있었다.</strong>
+        </blockquote>
+        <div class="origin-shift">
+          <span data-ko="어떻게 더 잘 버릴까?" data-en="How can we dispose of it better?">어떻게 더 잘 버릴까?</span>
+          <b>→</b>
+          <strong data-ko="어떻게 다시 자원으로 돌릴까?" data-en="How can we return it to the resource cycle?">어떻게 다시 자원으로 돌릴까?</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 03 -->
+    <section id="page-3" class="page evolution dark">
+      <div class="page-number">03</div>
+      <div class="evolution-head reveal">
+        <p class="eyebrow" data-ko="질문의 진화" data-en="ONE QUESTION LED TO ANOTHER">질문의 진화</p>
+        <h2 data-ko="한 연구의 한계가<br>다음 연구의 출발점이 되었다."
+            data-en="The limitation of one project<br>became the beginning of the next.">
+            한 연구의 한계가<br>다음 연구의 출발점이 되었다.
+        </h2>
+        <p data-ko="이 저널은 성공한 결과물의 목록이 아니다. 질문이 어떻게 바뀌고, 실패가 어떻게 다음 실험을 만들었는지를 기록한 성장의 지도이다."
+           data-en="This journal is not a list of successful outcomes. It is a map of growth—showing how questions changed and how failures created the next experiment.">
+           이 저널은 성공한 결과물의 목록이 아니다. 질문이 어떻게 바뀌고, 실패가 어떻게 다음 실험을 만들었는지를 기록한 성장의 지도이다.
+        </p>
+      </div>
+
+      <div class="question-line reveal">
+        <article class="active">
+          <time>2023</time>
+          <span>01</span>
+          <h3 data-ko="플라스틱 밀도차 분류" data-en="Plastic Density Classification">플라스틱 밀도차 분류</h3>
+          <p data-ko="밀도 차이로 플라스틱을 분리할 수 있을까?" data-en="Can density differences separate plastics?">밀도 차이로 플라스틱을 분리할 수 있을까?</p>
+        </article>
+        <article>
+          <time>2023—24</time>
+          <span>02</span>
+          <h3 data-ko="플라스틱 스캐너" data-en="Plastic Scanner">플라스틱 스캐너</h3>
+          <p data-ko="빛으로 플라스틱 재질을 판별할 수 있을까?" data-en="Can light identify plastic materials?">빛으로 플라스틱 재질을 판별할 수 있을까?</p>
+        </article>
+        <article>
+          <time>2024</time>
+          <span>03</span>
+          <h3 data-ko="리유저블컵 안전성" data-en="Reusable Cup Safety">리유저블컵 안전성</h3>
+          <p data-ko="반복 사용되는 재료는 정말 안전할까?" data-en="Are repeatedly used materials truly safe?">반복 사용되는 재료는 정말 안전할까?</p>
+        </article>
+        <article>
+          <time>2025</time>
+          <span>04</span>
+          <h3 data-ko="파이토마이닝" data-en="Phytomining">파이토마이닝</h3>
+          <p data-ko="식물이 폐배터리 금속을 회수할 수 있을까?" data-en="Can plants recover metals from waste batteries?">식물이 폐배터리 금속을 회수할 수 있을까?</p>
+        </article>
+        <article>
+          <time>2026</time>
+          <span>05</span>
+          <h3 data-ko="스마트폰 분광기" data-en="Smartphone Spectrometer">스마트폰 분광기</h3>
+          <p data-ko="스마트폰이 저비용 분석 장비가 될 수 있을까?" data-en="Can a smartphone become a low-cost analytical instrument?">스마트폰이 저비용 분석 장비가 될 수 있을까?</p>
+        </article>
+        <article>
+          <time>2026</time>
+          <span>06</span>
+          <h3>ECO² GRID</h3>
+          <p data-ko="데이터와 참여로 학교의 자원 흐름을 바꿀 수 있을까?" data-en="Can data and participation change a school's resource flow?">데이터와 참여로 학교의 자원 흐름을 바꿀 수 있을까?</p>
+        </article>
+      </div>
+
+      <div class="evolution-statement reveal">
+        <span>Every research</span>
+        <strong>changed the next one.</strong>
+      </div>
+    </section>
+
+    <!-- PAGE 04 -->
+    <section id="page-4" class="page density">
+      <div class="page-number">04</div>
+      <header class="density-head reveal">
+        <div>
+          <p class="eyebrow">PART I · 2023</p>
+          <h2 data-ko="플라스틱<br>밀도차 분류"
+              data-en="Plastic Density<br>Classification">플라스틱<br>밀도차 분류</h2>
+        </div>
+        <p class="opening-line"
+           data-ko="모든 연구는<br><strong>하나의 관찰</strong>에서 시작된다."
+           data-en="Every research begins<br>with <strong>an observation.</strong>">
+           모든 연구는<br><strong>하나의 관찰</strong>에서 시작된다.
+        </p>
+      </header>
+
+      <div class="density-feature">
+        <figure class="notebook reveal">
+          <button class="zoomable" aria-label="연구노트 확대 보기">
+            <img src="assets/density_notebook_page1.png" alt="2023년 플라스틱 밀도차 분류 연구노트 첫 페이지">
+          </button>
+          <figcaption>
+            <span>Original Research Notebook · March 2023</span>
+            <button class="open-note">VIEW FULL NOTE ↗</button>
+          </figcaption>
+        </figure>
+
+        <aside class="research-info reveal">
+          <p class="eyebrow">RESEARCH INFORMATION</p>
+          <dl>
+            <div><dt>Period</dt><dd>March—August 2023</dd></div>
+            <div><dt>Team</dt><dd data-ko="2인 공동 연구" data-en="Team project · 2 members">2인 공동 연구</dd></div>
+            <div><dt>Field</dt><dd>Environmental Science<br>Materials Science</dd></div>
+            <div><dt>Keywords</dt><dd>Plastic Recycling<br>Density Separation<br>Resource Circulation<br>Experimental Design</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="density-story">
+        <article class="from-note reveal">
+          <p class="eyebrow">FROM MY NOTEBOOK</p>
+          <blockquote data-ko="“비가 많이 온 뒤 분리수거함을 보면 어떤 병은 물 위에 떠 있고, 어떤 병은 가라앉아 있었다.”"
+                      data-en="“After rain filled the recycling bin with water, some bottles floated while others sank.”">
+            “비가 많이 온 뒤 분리수거함을 보면 어떤 병은 물 위에 떠 있고, 어떤 병은 가라앉아 있었다.”
+          </blockquote>
+          <p data-ko="그 단순한 차이는 첫 번째 질문으로 이어졌다."
+             data-en="That simple difference became my first research question.">
+             그 단순한 차이는 첫 번째 질문으로 이어졌다.
+          </p>
+          <h3 data-ko="밀도 차이를 이용하면 플라스틱을 더 쉽게 분류할 수 있지 않을까?"
+              data-en="Could density differences make plastic sorting easier?">
+              밀도 차이를 이용하면 플라스틱을 더 쉽게 분류할 수 있지 않을까?
+          </h3>
+        </article>
+
+        <article class="observation reveal">
+          <span>01</span>
+          <p class="eyebrow">OBSERVATION</p>
+          <h3 data-ko="재질에 따라<br>떠오르고 가라앉는 위치가 달랐다."
+              data-en="Different materials<br>floated and sank at different levels.">
+              재질에 따라<br>떠오르고 가라앉는 위치가 달랐다.
+          </h3>
+          <p data-ko="물, 식용유, 에탄올, 글리세린처럼 밀도가 다른 액체에 플라스틱 조각을 넣고 반복해서 관찰했다. 플라스틱은 재질에 따라 서로 다른 위치에 머물렀고, 밀도 차이가 실제 분류 기준이 될 수 있음을 확인했다."
+             data-en="Plastic pieces were repeatedly observed in liquids with different densities, including water, cooking oil, ethanol and glycerin. Each material settled at a different level, showing that density could become a sorting criterion.">
+             물, 식용유, 에탄올, 글리세린처럼 밀도가 다른 액체에 플라스틱 조각을 넣고 반복해서 관찰했다. 플라스틱은 재질에 따라 서로 다른 위치에 머물렀고, 밀도 차이가 실제 분류 기준이 될 수 있음을 확인했다.
+          </p>
+        </article>
+
+        <article class="researcher-note reveal">
+          <p class="eyebrow">RESEARCHER'S NOTE</p>
+          <h3 data-ko="실험을 시작할 때는<br>장치를 만들 생각이 없었다."
+              data-en="When the experiment began,<br>I had no plan to build a device.">
+              실험을 시작할 때는<br>장치를 만들 생각이 없었다.
+          </h3>
+          <p data-ko="하지만 플라스틱이 액체 속에서 자연스럽게 분리되는 모습을 보면서, 이 원리를 연속적으로 연결한 자동 분류장치를 만들 수 있지 않을까 하는 아이디어가 떠올랐다. 계획이 실험을 이끈 것이 아니라, 관찰이 새로운 아이디어를 만들었다."
+             data-en="Watching the plastics separate naturally in liquid led to an idea: perhaps the principle could be connected into an automatic sorting device. The plan did not lead the experiment; the observation created a new idea.">
+             하지만 플라스틱이 액체 속에서 자연스럽게 분리되는 모습을 보면서, 이 원리를 연속적으로 연결한 자동 분류장치를 만들 수 있지 않을까 하는 아이디어가 떠올랐다. 계획이 실험을 이끈 것이 아니라, 관찰이 새로운 아이디어를 만들었다.
+          </p>
+          <div class="process">
+            <span>OBSERVATION</span><i>→</i><span>IDEA</span><i>→</i><span>REALITY CHECK</span><i>→</i><span>NEW QUESTION</span>
+          </div>
+        </article>
+      </div>
+
+      <a href="#page-5" class="next-chapter reveal" aria-label="다음 페이지로 이동">
+        <span>NEXT · PAGE 05</span>
+        <strong data-ko="실험에서 태어난 아이디어" data-en="An Idea Born from the Experiment">실험에서 태어난 아이디어</strong>
+        <b>→</b>
+      </a>
+    </section>
+
+    <!-- PAGE 05 -->
+    <section id="page-5" class="page idea-page">
+      <div class="page-number">05</div>
+
+      <header class="idea-head reveal">
+        <div>
+          <p class="eyebrow">PART I · THE IDEA</p>
+          <h2 data-ko="실험에서<br>태어난 아이디어"
+              data-en="An Idea Born<br>from the Experiment">
+              실험에서<br>태어난 아이디어
+          </h2>
+        </div>
+        <p class="idea-intro"
+           data-ko="실험이 먼저였고,<br><strong>아이디어는 그 뒤에 왔다.</strong>"
+           data-en="The experiment came first.<br><strong>The idea came later.</strong>">
+           실험이 먼저였고,<br><strong>아이디어는 그 뒤에 왔다.</strong>
+        </p>
+      </header>
+
+      <div class="sketch-stage reveal">
+        <div class="sketch-paper">
+          <img src="assets/density_separator_sketch.png"
+               alt="2023년 플라스틱 밀도차 자동 분류장치 구상도">
+          <span class="sketch-point p1">①</span>
+          <span class="sketch-point p2">②</span>
+          <span class="sketch-point p3">③</span>
+        </div>
+        <div class="sketch-caption">
+          <span>Original Concept Sketch · 2023</span>
+          <p data-ko="플라스틱이 액체 속에서 재질별로 분리되는 모습을 관찰한 뒤 그린 첫 번째 장치 구상도."
+             data-en="My first device sketch, drawn after observing plastics separate by material density in liquid.">
+             플라스틱이 액체 속에서 재질별로 분리되는 모습을 관찰한 뒤 그린 첫 번째 장치 구상도.
+          </p>
+        </div>
+      </div>
+
+      <div class="idea-notes">
+        <article class="idea-moment reveal">
+          <p class="eyebrow">THE MOMENT</p>
+          <h3 data-ko="분리되는 모습을 보면서,<br>장치를 떠올렸다."
+              data-en="Watching the plastics separate,<br>I imagined a device.">
+              분리되는 모습을 보면서,<br>장치를 떠올렸다.
+          </h3>
+          <p data-ko="실험에서 플라스틱 조각이 액체의 밀도에 따라 서로 다른 위치에 머무는 모습을 확인했다. 이 원리를 여러 단계로 연결하면, 혼합된 플라스틱을 재질별로 자동 분류할 수 있지 않을까 생각했다."
+             data-en="The experiment showed that plastic pieces stayed at different levels according to the density of the liquid. I wondered whether connecting this principle in several stages could automatically sort mixed plastics by material.">
+             실험에서 플라스틱 조각이 액체의 밀도에 따라 서로 다른 위치에 머무는 모습을 확인했다. 이 원리를 여러 단계로 연결하면, 혼합된 플라스틱을 재질별로 자동 분류할 수 있지 않을까 생각했다.
+          </p>
+        </article>
+
+        <article class="sketch-key reveal">
+          <p class="eyebrow">THE SKETCH</p>
+          <dl>
+            <div>
+              <dt>①</dt>
+              <dd data-ko="혼합 플라스틱을 넣는 공간"
+                  data-en="A space for mixed plastic input">
+                  혼합 플라스틱을 넣는 공간
+              </dd>
+            </div>
+            <div>
+              <dt>②</dt>
+              <dd data-ko="밀도가 다른 액체를 이용한 단계별 분리"
+                  data-en="Step-by-step separation using liquids of different densities">
+                  밀도가 다른 액체를 이용한 단계별 분리
+              </dd>
+            </div>
+            <div>
+              <dt>③</dt>
+              <dd data-ko="재질별로 분리된 플라스틱의 수집"
+                  data-en="Collection of plastics separated by material">
+                  재질별로 분리된 플라스틱의 수집
+              </dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+
+      <article class="plain-note reveal">
+        <p class="eyebrow">RESEARCHER'S NOTE</p>
+        <h3 data-ko="실험을 시작할 때는<br>장치를 만들 생각이 없었다."
+            data-en="When the experiment began,<br>I had no plan to build a device.">
+            실험을 시작할 때는<br>장치를 만들 생각이 없었다.
+        </h3>
+        <p data-ko="플라스틱이 자연스럽게 분리되는 모습을 반복해서 관찰하면서 새로운 아이디어가 떠올랐다. 처음으로 실험 결과를 장치 설계로 확장해 본 순간이었다. 당시에는 과학적 원리가 확인되면 바로 기술로 만들 수 있다고 생각했다."
+           data-en="Repeatedly watching the plastics separate naturally created a new idea. It was the first time I extended an experimental result into a device design. At the time, I thought that once a scientific principle worked, it could immediately become a technology.">
+           플라스틱이 자연스럽게 분리되는 모습을 반복해서 관찰하면서 새로운 아이디어가 떠올랐다. 처음으로 실험 결과를 장치 설계로 확장해 본 순간이었다. 당시에는 과학적 원리가 확인되면 바로 기술로 만들 수 있다고 생각했다.
+        </p>
+        <blockquote data-ko="계획이 실험을 이끈 것이 아니라,<br><strong>관찰이 아이디어를 만들었다.</strong>"
+                    data-en="The plan did not lead the experiment.<br><strong>The observation created the idea.</strong>">
+          계획이 실험을 이끈 것이 아니라,<br><strong>관찰이 아이디어를 만들었다.</strong>
+        </blockquote>
+      </article>
+
+      <div class="idea-process reveal">
+        <span>OBSERVATION</span><i>→</i>
+        <strong>IDEA</strong><i>→</i>
+        <span>REALITY CHECK</span>
+      </div>
+
+      <div class="next-chapter muted reveal">
+        <span>NEXT · PAGE 06</span>
+        <strong data-ko="아이디어가 현실을 만났을 때"
+                data-en="When the Idea Met Reality">
+                아이디어가 현실을 만났을 때
+        </strong>
+        <b>→</b>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <button id="closeModal" aria-label="닫기">×</button>
+    <img src="assets/density_notebook_page1.png" alt="확대된 연구노트">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
