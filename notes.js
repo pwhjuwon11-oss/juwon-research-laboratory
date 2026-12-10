@@ -44,6 +44,7 @@ const T={ko:{all:"전체",empty:"아직 등록된 연구노트가 없습니다."
 let notes=[],current="ALL",lang=(new URLSearchParams(location.search).get("lang")||localStorage.getItem("jrl-lang"))==="en"?"en":"ko";
 const view=n=>lang==="en"&&n.en?n.en:n.ko;
 function render(){
+  if(!list)return;
   const t=T[lang],shown=notes.filter(n=>current==="ALL"||n.key===current),open=new Set([...list.querySelectorAll(".note.open")].map(e=>e.id));
   list.innerHTML=shown.length?"":`<p class="notes-empty">${t.empty}</p>`;
   shown.forEach(n=>{
@@ -59,6 +60,7 @@ function render(){
   });
 }
 function renderFilter(){
+  if(!filter)return;
   filter.innerHTML="";
   const keys=["ALL",...new Set(notes.map(n=>n.key).filter(Boolean))];
   keys.forEach(k=>{const b=document.createElement("button");
@@ -69,13 +71,15 @@ let awards=[],media=[];
 const mediaBox=document.getElementById("media"),mediaList=document.getElementById("mediaList");
 const ytId=u=>(u.match(/(?:youtu\.be\/|v=)([\w-]{11})/)||[])[1];
 function renderMedia(){
+  if(!mediaBox)return;
   mediaBox.hidden=!media.length;
   mediaList.innerHTML=media.map(m=>`<figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}${m.start?`?start=${+m.start}`:""}" title="${esc(m[lang])}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>${m.year?`<time>${esc(m.year.split(" · ")[lang==="en"?1:0]||m.year)}</time>`:""}${esc(m[lang])}</figcaption></figure>`).join("");
 }
 const awardBox=document.getElementById("awards"),awardList=document.getElementById("awardList");
 function renderAwards(){
+  if(!awardBox)return;
   awardBox.hidden=!awards.length;
-  awardList.innerHTML=awards.map(a=>`<li><time>${esc(a.year)}</time><span>${a.note?`<a href="#${a.note}">${esc(a[lang])}</a>`:esc(a[lang])}${a.note?` <small>· ${esc(view(notes.find(n=>n.slug===a.note)||{ko:{project:""}}).project)}</small>`:a.for?` <small>· ${esc(a.for[lang])}</small>`:""}</span></li>`).join("");
+  awardList.innerHTML=awards.map(a=>`<li><time>${esc(a.year)}</time><span>${a.note?`<a href="notes.html#${a.note}">${esc(a[lang])}</a>`:esc(a[lang])}${a.note?` <small>· ${esc(view(notes.find(n=>n.slug===a.note)||{ko:{project:""}}).project)}</small>`:a.for?` <small>· ${esc(a.for[lang])}</small>`:""}</span></li>`).join("");
 }
 function setLang(l){
   lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
@@ -94,7 +98,7 @@ fetch("notes/media.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{media
 .then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));
   awards.forEach(a=>{const n=notes.find(n=>n.slug===a.note);if(n)n.awards.push(a)});renderAwards();renderFilter();render();
   openHash()})
-.catch(()=>{list.innerHTML=`<p class="notes-empty">${T[lang].fail}</p>`});
+.catch(()=>{if(list)list.innerHTML=`<p class="notes-empty">${T[lang].fail}</p>`});
 function openHash(){if(!location.hash)return;const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if(!el)return;if(el.classList.contains("note")&&!el.classList.contains("open"))el.querySelector(".note-toggle").click();el.scrollIntoView()}
-window.addEventListener("hashchange",()=>{current="ALL";renderFilter();render();openHash()});
+if(list)window.addEventListener("hashchange",()=>{current="ALL";renderFilter();render();openHash()});

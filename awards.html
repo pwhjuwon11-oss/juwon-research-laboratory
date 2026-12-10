@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JRL Awards</title>
+  <meta name="description" content="Juwon Research Laboratory — 연구노트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body class="notes-body">
+  <div class="progress" id="progress"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="JRL home">
+      <strong>JRL</strong>
+      <span>JUWON RESEARCH<br>LABORATORY</span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html" class="navlink">JOURNAL</a>
+      <a href="notes.html" class="navlink">NOTES</a>
+      <a href="awards.html" class="navlink current">AWARDS</a>
+      <a href="media.html" class="navlink">MEDIA</a>
+      <button class="lang active" data-lang="ko">KO</button>
+      <i>/</i>
+      <button class="lang" data-lang="en">EN</button>
+    </nav>
+  </header>
+
+  <main class="page notes-page">
+    <header class="notes-head">
+      <p class="eyebrow">AWARDS</p>
+      <h2 data-ko="연구가 받은<br><em>인정의 기록.</em>" data-en="Recognition<br><em>for the research.</em>">연구가 받은<br><em>인정의 기록.</em></h2>
+      <p class="notes-intro" data-ko="연구와 활동으로 받은 상을 연도순으로 모았습니다. 상을 누르면 해당 연구노트로 이동합니다." data-en="Awards for research and activities, by year. Click an award to open the related research note.">연구와 활동으로 받은 상을 연도순으로 모았습니다. 상을 누르면 해당 연구노트로 이동합니다.</p>
+    </header>
+    <section style="margin-top:40px" class="awards" id="awards">
+      <p class="eyebrow" data-ko="수상 · AWARDS" data-en="AWARDS">수상 · AWARDS</p>
+      <ul id="awardList"></ul>
+    </section>
+  </main>
+
+  <script src="notes.js"></script>
+</body>
+</html>
