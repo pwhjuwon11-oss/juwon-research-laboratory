@@ -7,6 +7,8 @@ summary: I led an Earth Day lights-off campaign in our climate action club and b
 
 On Earth Day, April 22, 2026, I led a **lights-off campaign** with our climate action club "Tomorrow's Earth", and **built a web app** for the campaign.
 
+👉 [Open the Earth Day campaign web app](https://earth-day-app.vercel.app/)
+
 ## English class presentation
 
 In this talk from my English class, I introduce the campaign in English.
