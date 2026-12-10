@@ -81,6 +81,18 @@ function renderAwards(){
   awardBox.hidden=!awards.length;
   awardList.innerHTML=awards.map(a=>`<li><time>${esc(a.year)}</time><span>${a.note?`<a href="notes.html#${a.note}">${esc(a[lang])}</a>`:esc(a[lang])}${a.note?` <small>· ${esc(view(notes.find(n=>n.slug===a.note)||{ko:{project:""}}).project)}</small>`:a.for?` <small>· ${esc(a.for[lang])}</small>`:""}</span></li>`).join("");
 }
+let books=[];
+const bookList=document.getElementById("bookList");
+const BT={ko:{soon:"출판 예정",toc:"목차",buy:"YES24에서 보기"},en:{soon:"Coming soon",toc:"Contents",buy:"View on YES24"}};
+function renderBooks(){
+  if(!bookList)return;const t=BT[lang];
+  bookList.innerHTML=books.map(b=>{const v=b[lang]||b.ko;return `<article class="book">
+    <div class="book-cover">${b.cover?`<img src="notes/${b.cover}" alt="${esc(v.title)}">`:`<span>${esc(v.title)}</span>`}</div>
+    <div class="book-info"><div class="note-meta"><time>${esc(b.date||"")}</time>${b.upcoming?`<span class="award">${t.soon}</span>`:""}${b.publisher?`<span>${esc(b.publisher)}</span>`:""}</div>
+    <h3>${esc(v.title)}</h3>${v.subtitle?`<p class="book-sub">${esc(v.subtitle)}</p>`:""}
+    <div class="note-body" style="display:block">${markdown(v.intro||"")}${v.toc&&v.toc.length?`<h4>${t.toc}</h4><ol class="toc">${v.toc.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>
+    ${b.link?`<a class="book-link" href="${b.link}" target="_blank" rel="noopener">${t.buy} ↗</a>`:""}</div></article>`}).join("");
+}
 function setLang(l){
   lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
   document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
@@ -88,11 +100,13 @@ function setLang(l){
   if(notes.length){renderFilter();render()}
   if(awards.length)renderAwards();
   if(media.length)renderMedia();
+  if(books.length)renderBooks();
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(lang);
 const load=f=>fetch("notes/"+f).then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const {meta,body}=parse(t);
   return {date:meta.date||"",title:meta.title||f,project:meta.project||"",summary:meta.summary||"",body}}).catch(()=>null);
+fetch("notes/books.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(b=>{books=b;renderBooks()});
 fetch("notes/media.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{media=m;renderMedia();return fetch("notes/awards.json")}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{awards=a;return fetch("notes/index.json")}).then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
   .then(([ko,en])=>({slug:f.replace(/\.md$/,""),key:ko.project,date:ko.date,ko,en,awards:[]})))))
 .then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));

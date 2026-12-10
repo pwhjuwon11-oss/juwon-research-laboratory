@@ -53,3 +53,13 @@
 @media(max-width:520px){.topnav{gap:2px}.topnav .navlink{padding:4px 3px;font-size:9px;letter-spacing:.08em}}
 .topnav .navlink{opacity:.75}.topnav .navlink.current,.topnav .navlink:hover{opacity:1}
 @media(max-width:520px){.notes-body .topnav a[href="index.html"]{display:none}}
+.book{display:grid;grid-template-columns:220px 1fr;gap:48px;padding:48px 0;border-bottom:1px solid #ccc}
+.book-cover img{width:100%;display:block;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.book-cover span{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;background:#183b66;color:#fff;padding:20px;text-align:center;font-size:18px;line-height:1.4}
+.book h3{font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.03em;margin:12px 0 4px}
+.book-sub{color:#666;margin:0 0 10px}
+.book .note-body{margin-top:16px}
+.book .toc{font-size:14px;padding-left:20px}
+.book-link{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.12em;color:#183b66;text-decoration:none;border-bottom:1px solid #183b66}
+@media(max-width:700px){.book{grid-template-columns:1fr;gap:24px}.book-cover{max-width:200px}}
+@media(max-width:520px){.notes-body .topnav .navlink{font-size:8px;padding:4px 2px}}

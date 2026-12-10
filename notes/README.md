@@ -31,3 +31,7 @@ summary: 목록에 보일 한 줄 요약
 ## 화면이 이상할 때
 
 JS/CSS를 고치면 HTML 파일 4개(index, notes, awards, media)의 `?v=날짜` 값을 새 날짜로 바꿉니다. 그래야 방문자 브라우저가 예전 파일을 쓰지 않습니다.
+
+## 책
+
+`notes/books.json`에 책을 추가합니다. 출판 예정이면 `"upcoming": true`를 넣으면 "출판 예정" 표시가 붙습니다.
