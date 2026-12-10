@@ -2,8 +2,8 @@
   {"year": "2026", "ko": "제72회 전국과학전람회 우수상", "en": "Excellence Award, 72nd National Science Exhibition", "note": "2026-09-smartphone-spectrometer"},
   {"year": "2026", "ko": "UNIST 창의설계축전 180s Insight 대상", "en": "Grand Prize, 180s Insight, UNIST Creative Design Festival", "note": "2026-phytomining"},
   {"year": "2026", "ko": "청소년 에너지 에듀페스타 최우수상", "en": "Top Excellence Award, Youth Energy Edu Festa", "note": "2026-11-eco2grid-school"},
-  {"year": "2026", "ko": "울산과학전람회 우수상", "en": "Excellence Award, Ulsan Science Exhibition"},
-  {"year": "2025", "ko": "울산과학전람회 우수상", "en": "Excellence Award, Ulsan Science Exhibition"},
+  {"year": "2026", "ko": "울산과학전람회 우수상", "en": "Excellence Award, Ulsan Science Exhibition", "note": "2026-09-smartphone-spectrometer"},
+  {"year": "2025", "ko": "울산과학전람회 우수상", "en": "Excellence Award, Ulsan Science Exhibition", "note": "2026-phytomining"},
   {"year": "2024", "ko": "기후위기대응 실천사례 발표대회 우수상", "en": "Excellence Award, Climate Crisis Action Case Presentation Contest"},
-  {"year": "2024", "ko": "울산과학전람회 장려상", "en": "Honorable Mention, Ulsan Science Exhibition"}
+  {"year": "2024", "ko": "울산과학전람회 장려상", "en": "Honorable Mention, Ulsan Science Exhibition", "for": {"ko": "리유저블컵 안전성", "en": "Reusable Cup Safety"}}
 ]

@@ -69,7 +69,7 @@ let awards=[];
 const awardBox=document.getElementById("awards"),awardList=document.getElementById("awardList");
 function renderAwards(){
   awardBox.hidden=!awards.length;
-  awardList.innerHTML=awards.map(a=>`<li><time>${esc(a.year)}</time><span>${a.note?`<a href="#${a.note}">${esc(a[lang])}</a>`:esc(a[lang])}</span></li>`).join("");
+  awardList.innerHTML=awards.map(a=>`<li><time>${esc(a.year)}</time><span>${a.note?`<a href="#${a.note}">${esc(a[lang])}</a>`:esc(a[lang])}${a.note?` <small>· ${esc(view(notes.find(n=>n.slug===a.note)||{ko:{project:""}}).project)}</small>`:a.for?` <small>· ${esc(a.for[lang])}</small>`:""}</span></li>`).join("");
 }
 function setLang(l){
   lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
