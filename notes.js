@@ -102,7 +102,7 @@ function renderReading(){
   readFilter.querySelectorAll("button").forEach(x=>x.onclick=()=>{readCur=x.dataset.s;renderReading()});
   const items=reading.filter(b=>readCur==="all"||(b.status||"want")===readCur);
   readList.innerHTML=items.length?items.map(b=>{const s=b.status||"want",why=b.why?(b.why[lang]||b.why.ko):"";const ttl=lang==="en"&&b.title_en?b.title_en:b.title;
-    return `<li class="read-item"><span class="read-status ${s}">${t[s]}</span><div><h3>${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${esc(ttl)}</a>`:esc(ttl)}</h3>${b.author?`<p class="read-author">${esc(b.author)}</p>`:""}${why?`<p class="read-why">${esc(why)}</p>`:""}</div></li>`}).join(""):`<li class="notes-empty">${t.empty}</li>`;
+    return `<li class="read-item"><div class="read-side">${b.cover?`<img src="notes/${b.cover}" alt="${esc(ttl)}" loading="lazy">`:""}<span class="read-status ${s}">${t[s]}</span></div><div><h3>${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${esc(ttl)}</a>`:esc(ttl)}</h3>${b.author?`<p class="read-author">${esc(b.author)}</p>`:""}${why?`<p class="read-why">${esc(why)}</p>`:""}</div></li>`}).join(""):`<li class="notes-empty">${t.empty}</li>`;
 }
 function setLang(l){
   lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
