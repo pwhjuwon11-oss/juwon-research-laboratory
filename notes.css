@@ -52,3 +52,4 @@
 .topnav .navlink{font-weight:600}
 @media(max-width:520px){.topnav{gap:2px}.topnav .navlink{padding:4px 3px;font-size:9px;letter-spacing:.08em}}
 .topnav .navlink{opacity:.75}.topnav .navlink.current,.topnav .navlink:hover{opacity:1}
+@media(max-width:520px){.notes-body .topnav a[href="index.html"]{display:none}}
