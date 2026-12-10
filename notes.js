@@ -17,6 +17,7 @@ function markdown(md){
     const l=lines[i];
     if(!l.trim()){i++;continue}
     let m;
+    if(m=l.trim().match(/^https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})\S*$/)){out.push(`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="YouTube video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`);i++;continue}
     if(m=l.match(/^(#{1,4})\s+(.*)/)){out.push(`<h${m[1].length+1}>${inline(m[2])}</h${m[1].length+1}>`);i++;continue}
     if(/^>\s?/.test(l)){const b=[];while(i<lines.length&&/^>\s?/.test(lines[i]))b.push(lines[i++].replace(/^>\s?/,""));out.push(`<blockquote>${inline(b.join(" "))}</blockquote>`);continue}
     if(/^\s*[-*]\s+/.test(l)){const b=[];while(i<lines.length&&/^\s*[-*]\s+/.test(lines[i]))b.push(`<li>${inline(lines[i++].replace(/^\s*[-*]\s+/,""))}</li>`);out.push(`<ul>${b.join("")}</ul>`);continue}
