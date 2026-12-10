@@ -27,3 +27,4 @@
 .note-toggle{margin-top:16px;border:0;border-bottom:1px solid #111;background:none;font-size:9px;letter-spacing:.14em;cursor:pointer;padding:0}
 .notes-empty{color:#777;font-size:13px;padding:40px 0}
 @media(max-width:520px){.notes-head h2{font-size:43px}}
+.question-line .card-link{display:inline-block;margin-top:14px;font-size:9px;letter-spacing:.14em;color:#fff;text-decoration:none;border-bottom:1px solid #666}
