@@ -96,5 +96,5 @@ fetch("notes/media.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{media
   openHash()})
 .catch(()=>{list.innerHTML=`<p class="notes-empty">${T[lang].fail}</p>`});
 function openHash(){if(!location.hash)return;const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(el){if(!el.classList.contains("open"))el.querySelector(".note-toggle").click();el.scrollIntoView()}}
+  if(!el)return;if(el.classList.contains("note")&&!el.classList.contains("open"))el.querySelector(".note-toggle").click();el.scrollIntoView()}
 window.addEventListener("hashchange",()=>{current="ALL";renderFilter();render();openHash()});
