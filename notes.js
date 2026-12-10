@@ -38,28 +38,44 @@ function parse(text){
 }
 
 const list=document.getElementById("notes"),filter=document.getElementById("filter");
-let notes=[],current="ALL";
+const T={ko:{all:"전체",empty:"아직 등록된 연구노트가 없습니다.",fail:"연구노트를 불러오지 못했습니다.",only:"이 노트는 아직 한국어로만 작성되어 있습니다.",read:"READ NOTE ↓",close:"CLOSE ↑"},
+         en:{all:"All",empty:"No research notes yet.",fail:"Could not load the research notes.",only:"This note is available in Korean only for now.",read:"READ NOTE ↓",close:"CLOSE ↑"}};
+let notes=[],current="ALL",lang=(new URLSearchParams(location.search).get("lang")||localStorage.getItem("jrl-lang"))==="en"?"en":"ko";
+const view=n=>lang==="en"&&n.en?n.en:n.ko;
 function render(){
-  const shown=notes.filter(n=>current==="ALL"||n.project===current);
-  list.innerHTML=shown.length?"":'<p class="notes-empty">아직 등록된 연구노트가 없습니다.</p>';
+  const t=T[lang],shown=notes.filter(n=>current==="ALL"||n.key===current),open=new Set([...list.querySelectorAll(".note.open")].map(e=>e.id));
+  list.innerHTML=shown.length?"":`<p class="notes-empty">${t.empty}</p>`;
   shown.forEach(n=>{
-    const el=document.createElement("article");el.className="note";el.id=n.slug;
-    el.innerHTML=`<div class="note-meta"><time>${esc(n.date)}</time>${n.project?`<span class="project">${esc(n.project)}</span>`:""}</div>
-      <h3>${esc(n.title)}</h3>${n.summary?`<p class="note-summary">${esc(n.summary)}</p>`:""}
-      <div class="note-body">${markdown(n.body)}</div><button class="note-toggle">READ NOTE ↓</button>`;
-    const t=()=>{el.classList.toggle("open");el.querySelector(".note-toggle").textContent=el.classList.contains("open")?"CLOSE ↑":"READ NOTE ↓"};
-    el.querySelector("h3").onclick=t;el.querySelector(".note-toggle").onclick=t;
+    const v=view(n),el=document.createElement("article");el.className="note";el.id=n.slug;
+    const only=lang==="en"&&!n.en?`<p class="note-only">${t.only}</p>`:"";
+    el.innerHTML=`<div class="note-meta"><time>${esc(v.date)}</time>${v.project?`<span class="project">${esc(v.project)}</span>`:""}</div>
+      <h3>${esc(v.title)}</h3>${v.summary?`<p class="note-summary">${esc(v.summary)}</p>`:""}
+      <div class="note-body">${only}${markdown(v.body)}</div><button class="note-toggle">${t.read}</button>`;
+    const btn=el.querySelector(".note-toggle"),tg=()=>{el.classList.toggle("open");btn.textContent=el.classList.contains("open")?t.close:t.read};
+    el.querySelector("h3").onclick=tg;btn.onclick=tg;
+    if(open.has(n.slug))tg();
     list.appendChild(el);
   });
-  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t&&!t.classList.contains("open")){t.querySelector(".note-toggle").click();t.scrollIntoView()}}
 }
 function renderFilter(){
-  const projects=["ALL",...new Set(notes.map(n=>n.project).filter(Boolean))];
   filter.innerHTML="";
-  projects.forEach(p=>{const b=document.createElement("button");b.textContent=p==="ALL"?"전체":p;b.className=p===current?"active":"";
-    b.onclick=()=>{current=p;renderFilter();render()};filter.appendChild(b)});
+  const keys=["ALL",...new Set(notes.map(n=>n.key).filter(Boolean))];
+  keys.forEach(k=>{const b=document.createElement("button");
+    b.textContent=k==="ALL"?T[lang].all:view(notes.find(n=>n.key===k)).project;b.className=k===current?"active":"";
+    b.onclick=()=>{current=k;renderFilter();render()};filter.appendChild(b)});
 }
-fetch("notes/index.json").then(r=>r.json()).then(files=>Promise.all(files.map(f=>fetch("notes/"+f).then(r=>r.text()).then(t=>{
-  const {meta,body}=parse(t);return {slug:f.replace(/\.md$/,""),date:meta.date||"",title:meta.title||f,project:meta.project||"",summary:meta.summary||"",body};
-})))).then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));renderFilter();render()})
-.catch(()=>{list.innerHTML='<p class="notes-empty">연구노트를 불러오지 못했습니다. (로컬에서 열 때는 간단한 웹 서버가 필요합니다: <code>python3 -m http.server</code>)</p>'});
+function setLang(l){
+  lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
+  document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  document.querySelectorAll("[data-ko][data-en]").forEach(el=>el.innerHTML=el.dataset[l]);
+  if(notes.length){renderFilter();render()}
+}
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang(lang);
+const load=f=>fetch("notes/"+f).then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const {meta,body}=parse(t);
+  return {date:meta.date||"",title:meta.title||f,project:meta.project||"",summary:meta.summary||"",body}}).catch(()=>null);
+fetch("notes/index.json").then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
+  .then(([ko,en])=>({slug:f.replace(/\.md$/,""),key:ko.project,date:ko.date,ko,en})))))
+.then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));renderFilter();render();
+  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el){el.querySelector(".note-toggle").click();el.scrollIntoView()}}})
+.catch(()=>{list.innerHTML=`<p class="notes-empty">${T[lang].fail}</p>`});

@@ -21,14 +21,17 @@
     <nav class="topnav">
       <a href="index.html" class="navlink">JOURNAL</a>
       <a href="notes.html" class="navlink current">NOTES</a>
+      <button class="lang active" data-lang="ko">KO</button>
+      <i>/</i>
+      <button class="lang" data-lang="en">EN</button>
     </nav>
   </header>
 
   <main class="page notes-page">
     <header class="notes-head">
-      <p class="eyebrow">RESEARCH NOTES · 연구노트</p>
-      <h2>질문이 생길 때마다<br><em>기록합니다.</em></h2>
-      <p class="notes-intro">실험 과정, 실패, 새로 떠오른 아이디어를 날짜순으로 남기는 연구노트입니다.</p>
+      <p class="eyebrow">RESEARCH NOTES</p>
+      <h2 data-ko="질문이 생길 때마다<br><em>기록합니다.</em>" data-en="Every question<br><em>gets recorded.</em>">질문이 생길 때마다<br><em>기록합니다.</em></h2>
+      <p class="notes-intro" data-ko="실험 과정, 실패, 새로 떠오른 아이디어를 날짜순으로 남기는 연구노트입니다." data-en="A research log of experiments, failures and new ideas, in order of time.">실험 과정, 실패, 새로 떠오른 아이디어를 날짜순으로 남기는 연구노트입니다.</p>
     </header>
     <div class="notes-filter" id="filter"></div>
     <div class="notes-list" id="notes"><p class="notes-empty">연구노트를 불러오는 중…</p></div>
