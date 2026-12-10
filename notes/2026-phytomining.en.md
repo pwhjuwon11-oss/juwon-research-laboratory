@@ -9,13 +9,13 @@ summary: 180s Insight talk at the 2026 UNIST Creative Design Festival. After a f
 
 2026 UNIST Creative Design Festival · 180s Insight talk
 
-## 2024: research that began with a wild idea
+## 2025: research that began with a wild idea
 
 Watching waste batteries pile up, I had a wild idea: if plants could absorb the metals inside batteries, could plants become mines?
 
 I mixed **black mass** from waste batteries into ordinary soil and planted mugwort and sunflowers.
 
-![Waste batteries → soil + black mass → planting → three weeks later](images/phytomining-2024-soil.jpg)
+![Waste batteries → soil + black mass → planting → three weeks later](images/phytomining-soil.jpg)
 
 **Three weeks later, the mugwort and sunflowers had all died.**
 
