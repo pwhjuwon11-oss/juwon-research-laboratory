@@ -93,6 +93,17 @@ function renderBooks(){
     <div class="note-body" style="display:block">${markdown(v.intro||"")}${v.toc&&v.toc.length?`<h4>${t.toc}</h4><ol class="toc">${v.toc.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>
     ${b.link?`<a class="book-link" href="${b.link}" target="_blank" rel="noopener">${t.buy} ↗</a>`:""}</div></article>`}).join("");
 }
+let reading=[],readCur="all";
+const readList=document.getElementById("readList"),readFilter=document.getElementById("readFilter");
+const RT={ko:{all:"전체",want:"읽고 싶음",reading:"읽는 중",done:"다 읽음",empty:"곧 책 목록이 올라옵니다."},en:{all:"All",want:"Want to read",reading:"Reading",done:"Finished",empty:"The list is coming soon."}};
+function renderReading(){
+  if(!readList)return;const t=RT[lang];
+  readFilter.innerHTML=["all","want","reading","done"].map(s=>`<button class="${s===readCur?"active":""}" data-s="${s}">${t[s]} ${s==="all"?reading.length:reading.filter(b=>(b.status||"want")===s).length}</button>`).join("");
+  readFilter.querySelectorAll("button").forEach(x=>x.onclick=()=>{readCur=x.dataset.s;renderReading()});
+  const items=reading.filter(b=>readCur==="all"||(b.status||"want")===readCur);
+  readList.innerHTML=items.length?items.map(b=>{const s=b.status||"want",why=b.why?(b.why[lang]||b.why.ko):"";const ttl=lang==="en"&&b.title_en?b.title_en:b.title;
+    return `<li class="read-item"><span class="read-status ${s}">${t[s]}</span><div><h3>${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${esc(ttl)}</a>`:esc(ttl)}</h3>${b.author?`<p class="read-author">${esc(b.author)}</p>`:""}${why?`<p class="read-why">${esc(why)}</p>`:""}</div></li>`}).join(""):`<li class="notes-empty">${t.empty}</li>`;
+}
 function setLang(l){
   lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
   document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
@@ -101,11 +112,13 @@ function setLang(l){
   if(awards.length)renderAwards();
   if(media.length)renderMedia();
   if(books.length)renderBooks();
+  renderReading();
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(lang);
 const load=f=>fetch("notes/"+f).then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const {meta,body}=parse(t);
   return {date:meta.date||"",title:meta.title||f,project:meta.project||"",summary:meta.summary||"",body}}).catch(()=>null);
+fetch("notes/reading.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(b=>{reading=b;renderReading()});
 fetch("notes/books.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(b=>{books=b;renderBooks()});
 fetch("notes/media.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{media=m;renderMedia();return fetch("notes/awards.json")}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{awards=a;return fetch("notes/index.json")}).then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
   .then(([ko,en])=>({slug:f.replace(/\.md$/,""),key:ko.project,date:ko.date,ko,en,awards:[]})))))
