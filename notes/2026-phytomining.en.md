@@ -9,6 +9,10 @@ summary: 180s Insight talk at the 2026 UNIST Creative Design Festival. After a f
 
 2026 UNIST Creative Design Festival · 180s Insight talk
 
+## Talk video (in Korean)
+
+https://youtu.be/PqlZ2MS7uz8
+
 ## 2025: research that began with a wild idea
 
 Watching waste batteries pile up, I had a wild idea: if plants could absorb the metals inside batteries, could plants become mines?
