@@ -49,7 +49,7 @@ function render(){
   shown.forEach(n=>{
     const v=view(n),el=document.createElement("article");el.className="note";el.id=n.slug;
     const only=lang==="en"&&!n.en?`<p class="note-only">${t.only}</p>`:"";
-    el.innerHTML=`<div class="note-meta"><time>${esc(v.date)}</time>${v.project?`<span class="project">${esc(v.project)}</span>`:""}</div>
+    el.innerHTML=`<div class="note-meta"><time>${esc(v.date)}</time>${v.project?`<span class="project">${esc(v.project)}</span>`:""}${n.awards.map(a=>`<span class="award">🏆 ${esc(a[lang])}</span>`).join("")}</div>
       <h3>${esc(v.title)}</h3>${v.summary?`<p class="note-summary">${esc(v.summary)}</p>`:""}
       <div class="note-body">${only}${markdown(v.body)}</div><button class="note-toggle">${t.read}</button>`;
     const btn=el.querySelector(".note-toggle"),tg=()=>{el.classList.toggle("open");btn.textContent=el.classList.contains("open")?t.close:t.read};
@@ -65,19 +65,34 @@ function renderFilter(){
     b.textContent=k==="ALL"?T[lang].all:view(notes.find(n=>n.key===k)).project;b.className=k===current?"active":"";
     b.onclick=()=>{current=k;renderFilter();render()};filter.appendChild(b)});
 }
+let awards=[],media=[];
+const mediaBox=document.getElementById("media"),mediaList=document.getElementById("mediaList");
+const ytId=u=>(u.match(/(?:youtu\.be\/|v=)([\w-]{11})/)||[])[1];
+function renderMedia(){
+  mediaBox.hidden=!media.length;
+  mediaList.innerHTML=media.map(m=>`<figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}${m.start?`?start=${+m.start}`:""}" title="${esc(m[lang])}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>${m.year?`<time>${esc(m.year.split(" · ")[lang==="en"?1:0]||m.year)}</time>`:""}${esc(m[lang])}</figcaption></figure>`).join("");
+}
+const awardBox=document.getElementById("awards"),awardList=document.getElementById("awardList");
+function renderAwards(){
+  awardBox.hidden=!awards.length;
+  awardList.innerHTML=awards.map(a=>`<li><time>${esc(a.year)}</time><span>${a.note?`<a href="#${a.note}">${esc(a[lang])}</a>`:esc(a[lang])}${a.note?` <small>· ${esc(view(notes.find(n=>n.slug===a.note)||{ko:{project:""}}).project)}</small>`:a.for?` <small>· ${esc(a.for[lang])}</small>`:""}</span></li>`).join("");
+}
 function setLang(l){
   lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
   document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
   document.querySelectorAll("[data-ko][data-en]").forEach(el=>el.innerHTML=el.dataset[l]);
   if(notes.length){renderFilter();render()}
+  if(awards.length)renderAwards();
+  if(media.length)renderMedia();
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(lang);
 const load=f=>fetch("notes/"+f).then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const {meta,body}=parse(t);
   return {date:meta.date||"",title:meta.title||f,project:meta.project||"",summary:meta.summary||"",body}}).catch(()=>null);
-fetch("notes/index.json").then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
-  .then(([ko,en])=>({slug:f.replace(/\.md$/,""),key:ko.project,date:ko.date,ko,en})))))
-.then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));renderFilter();render();
+fetch("notes/media.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{media=m;renderMedia();return fetch("notes/awards.json")}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{awards=a;return fetch("notes/index.json")}).then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
+  .then(([ko,en])=>({slug:f.replace(/\.md$/,""),key:ko.project,date:ko.date,ko,en,awards:[]})))))
+.then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));
+  awards.forEach(a=>{const n=notes.find(n=>n.slug===a.note);if(n)n.awards.push(a)});renderAwards();renderFilter();render();
   openHash()})
 .catch(()=>{list.innerHTML=`<p class="notes-empty">${T[lang].fail}</p>`});
 function openHash(){if(!location.hash)return;const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
