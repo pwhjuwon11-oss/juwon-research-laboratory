@@ -1,0 +1,22 @@
+---
+title: Earth Day Lights-Off Campaign and Its Web App
+date: 2026-04
+project: ECO² GRID
+summary: I led an Earth Day lights-off campaign in our climate action club and built a web app for it. Its low turnout became the starting point of ECO² GRID School.
+---
+
+On Earth Day, April 22, 2026, I led a **lights-off campaign** with our climate action club "Tomorrow's Earth", and **built a web app** for the campaign.
+
+## English class presentation
+
+In this talk from my English class, I introduce the campaign in English.
+
+https://youtu.be/bcj4RmvUFvY
+
+## The result, and the next question
+
+Only **15** of about 980 students took part. I learned that a good cause and a good tool are not enough if they fail to draw people in.
+
+> Why don't people take part?
+
+That failure became the starting point of the [ECO² GRID School](#2026-11-eco2grid-school) policy proposal, where students find and record energy waste themselves.

@@ -31,3 +31,4 @@
 .notes-body .topnav .lang{opacity:.38}.notes-body .topnav .lang.active{opacity:1}
 .note-only{font-size:12px;color:#777;font-style:italic;margin:0 0 20px}
 .note-body .video{position:relative;aspect-ratio:16/9;margin:22px 0;background:#000}.note-body .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{scroll-margin-top:90px}

@@ -6,7 +6,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function inline(s){
   return esc(s)
     .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,src)=>`<img src="${src.startsWith("http")||src.startsWith("/")?src:"notes/"+src}" alt="${a}" loading="lazy">`)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,h)=>/^https?:/.test(h)?`<a href="${h}" target="_blank" rel="noopener">${t}</a>`:`<a href="${h}">${t}</a>`)
     .replace(/`([^`]+)`/g,"<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g,"<em>$1</em>");
@@ -78,5 +78,8 @@ const load=f=>fetch("notes/"+f).then(r=>r.ok?r.text():null).then(t=>{if(!t)retur
 fetch("notes/index.json").then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
   .then(([ko,en])=>({slug:f.replace(/\.md$/,""),key:ko.project,date:ko.date,ko,en})))))
 .then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));renderFilter();render();
-  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el){el.querySelector(".note-toggle").click();el.scrollIntoView()}}})
+  openHash()})
 .catch(()=>{list.innerHTML=`<p class="notes-empty">${T[lang].fail}</p>`});
+function openHash(){if(!location.hash)return;const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el){if(!el.classList.contains("open"))el.querySelector(".note-toggle").click();el.scrollIntoView()}}
+window.addEventListener("hashchange",()=>{current="ALL";renderFilter();render();openHash()});
