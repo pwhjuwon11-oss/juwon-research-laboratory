@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JRL Reading List</title>
+  <meta name="description" content="Juwon Research Laboratory — 연구노트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210d">
+  <link rel="stylesheet" href="notes.css?v=20261210d">
+</head>
+<body class="notes-body">
+  <div class="progress" id="progress"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="JRL home">
+      <strong>JRL</strong>
+      <span>JUWON RESEARCH<br>LABORATORY</span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html" class="navlink">JOURNAL</a>
+      <a href="notes.html" class="navlink">NOTES</a>
+      <a href="awards.html" class="navlink">AWARDS</a>
+      <a href="media.html" class="navlink">MEDIA</a>
+      <a href="books.html" class="navlink current">BOOKS</a>
+      <button class="lang active" data-lang="ko">KO</button>
+      <i>/</i>
+      <button class="lang" data-lang="en">EN</button>
+    </nav>
+  </header>
+
+  <main class="page notes-page">
+    <header class="notes-head">
+      <p class="eyebrow">READING LIST</p>
+      <h2 data-ko="읽고 싶은 책,<br><em>다음 질문의 씨앗.</em>" data-en="Books I want to read,<br><em>seeds of the next question.</em>">읽고 싶은 책,<br><em>다음 질문의 씨앗.</em></h2>
+      <p class="notes-intro" data-ko="바빠서 아직 다 읽지 못했지만, 꼭 읽고 싶은 책들을 모아 둡니다." data-en="Books I haven't had time for yet, but really want to read.">바빠서 아직 다 읽지 못했지만, 꼭 읽고 싶은 책들을 모아 둡니다.</p>
+    </header>
+    <nav class="notes-filter book-tabs">
+      <a href="books.html" data-ko="내가 쓴 책" data-en="My Books">내가 쓴 책</a>
+      <a href="reading.html" class="active" data-ko="읽고 싶은 책" data-en="Reading List">읽고 싶은 책</a>
+    </nav>
+    <section class="reading" id="reading">
+      <div class="notes-filter" id="readFilter"></div>
+      <ul class="read-list" id="readList"></ul>
+    </section>
+  </main>
+
+  <script src="notes.js?v=20261210d"></script>
+</body>
+</html>

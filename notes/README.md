@@ -35,3 +35,11 @@ JS/CSS를 고치면 HTML 파일 4개(index, notes, awards, media)의 `?v=날짜`
 ## 책
 
 `notes/books.json`에 책을 추가합니다. 출판 예정이면 `"upcoming": true`를 넣으면 "출판 예정" 표시가 붙습니다.
+
+## 읽고 싶은 책 (reading.json)
+
+`notes/reading.json`에 책을 추가합니다. `status`는 `want`(읽고 싶음), `reading`(읽는 중), `done`(다 읽음).
+
+```json
+{"title":"책 제목","title_en":"English title","author":"저자","status":"want","why":{"ko":"읽고 싶은 이유","en":"Why"},"link":"https://..."}
+```
