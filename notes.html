@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JRL Research Notes</title>
+  <meta name="description" content="Juwon Research Laboratory — 연구노트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body class="notes-body">
+  <div class="progress" id="progress"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="JRL home">
+      <strong>JRL</strong>
+      <span>JUWON RESEARCH<br>LABORATORY</span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html" class="navlink">JOURNAL</a>
+      <a href="notes.html" class="navlink current">NOTES</a>
+    </nav>
+  </header>
+
+  <main class="page notes-page">
+    <header class="notes-head">
+      <p class="eyebrow">RESEARCH NOTES · 연구노트</p>
+      <h2>질문이 생길 때마다<br><em>기록합니다.</em></h2>
+      <p class="notes-intro">실험 과정, 실패, 새로 떠오른 아이디어를 날짜순으로 남기는 연구노트입니다.</p>
+    </header>
+    <div class="notes-filter" id="filter"></div>
+    <div class="notes-list" id="notes"><p class="notes-empty">연구노트를 불러오는 중…</p></div>
+  </main>
+
+  <script src="notes.js"></script>
+</body>
+</html>
