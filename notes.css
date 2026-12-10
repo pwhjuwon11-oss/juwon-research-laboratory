@@ -1,0 +1,29 @@
+/* RESEARCH NOTES */
+.topnav .navlink{color:#111;text-decoration:none;padding:6px;opacity:.45}
+.topnav .navlink.current,.topnav .navlink:hover{opacity:1}
+.notes-page{max-width:1100px;margin:0 auto}
+.notes-head{border-bottom:1px solid #bbb;padding-bottom:45px}
+.notes-head h2{font-size:clamp(39px,5.8vw,84px);line-height:1.05;letter-spacing:-.055em;margin:0 0 28px;font-weight:500}
+.notes-head h2 em{font-style:normal;color:#183b66}
+.notes-intro{font-family:"Noto Sans KR";font-weight:300;color:#555;margin:0;max-width:620px}
+.notes-filter{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 10px}
+.notes-filter button{border:1px solid #bbb;background:none;border-radius:999px;padding:6px 14px;font:inherit;font-size:11px;cursor:pointer;color:#444}
+.notes-filter button.active{background:#183b66;border-color:#183b66;color:#fff}
+.note{border-bottom:1px solid #ccc;padding:44px 0}
+.note-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#777}
+.note-meta .project{color:#183b66;font-weight:600}
+.note h3{font-size:clamp(24px,3vw,38px);line-height:1.25;letter-spacing:-.035em;font-weight:500;margin:14px 0 0;cursor:pointer}
+.note h3:hover{color:#183b66}
+.note-summary{font-family:"Noto Sans KR";font-weight:300;color:#555;margin:12px 0 0}
+.note-body{display:none;margin-top:30px;font-family:"Noto Sans KR";font-weight:300;font-size:15px;color:#333;max-width:760px}
+.note.open .note-body{display:block}
+.note.open .note-summary{display:none}
+.note-body h1,.note-body h2,.note-body h3,.note-body h4{font-family:Inter,"Noto Sans KR",sans-serif;font-weight:500;letter-spacing:-.02em;color:#111;margin:36px 0 12px;font-size:20px;cursor:auto}
+.note-body img{max-width:100%;display:block;margin:22px 0;border:1px solid #dedbd2}
+.note-body blockquote{margin:26px 0;padding-left:22px;border-left:2px solid #183b66;color:#183b66;font-size:17px}
+.note-body code{background:#e9e7e0;padding:1px 5px;font-size:13px}
+.note-body table{border-collapse:collapse;margin:20px 0;font-size:13px}
+.note-body th,.note-body td{border:1px solid #ccc;padding:6px 12px;text-align:left}
+.note-toggle{margin-top:16px;border:0;border-bottom:1px solid #111;background:none;font-size:9px;letter-spacing:.14em;cursor:pointer;padding:0}
+.notes-empty{color:#777;font-size:13px;padding:40px 0}
+@media(max-width:520px){.notes-head h2{font-size:43px}}
