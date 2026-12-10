@@ -65,7 +65,13 @@ function renderFilter(){
     b.textContent=k==="ALL"?T[lang].all:view(notes.find(n=>n.key===k)).project;b.className=k===current?"active":"";
     b.onclick=()=>{current=k;renderFilter();render()};filter.appendChild(b)});
 }
-let awards=[];
+let awards=[],media=[];
+const mediaBox=document.getElementById("media"),mediaList=document.getElementById("mediaList");
+const ytId=u=>(u.match(/(?:youtu\.be\/|v=)([\w-]{11})/)||[])[1];
+function renderMedia(){
+  mediaBox.hidden=!media.length;
+  mediaList.innerHTML=media.map(m=>`<figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}${m.start?`?start=${+m.start}`:""}" title="${esc(m[lang])}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>${m.year?`<time>${esc(m.year.split(" · ")[lang==="en"?1:0]||m.year)}</time>`:""}${esc(m[lang])}</figcaption></figure>`).join("");
+}
 const awardBox=document.getElementById("awards"),awardList=document.getElementById("awardList");
 function renderAwards(){
   awardBox.hidden=!awards.length;
@@ -77,12 +83,13 @@ function setLang(l){
   document.querySelectorAll("[data-ko][data-en]").forEach(el=>el.innerHTML=el.dataset[l]);
   if(notes.length){renderFilter();render()}
   if(awards.length)renderAwards();
+  if(media.length)renderMedia();
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(lang);
 const load=f=>fetch("notes/"+f).then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const {meta,body}=parse(t);
   return {date:meta.date||"",title:meta.title||f,project:meta.project||"",summary:meta.summary||"",body}}).catch(()=>null);
-fetch("notes/awards.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{awards=a;return fetch("notes/index.json")}).then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
+fetch("notes/media.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{media=m;renderMedia();return fetch("notes/awards.json")}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{awards=a;return fetch("notes/index.json")}).then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
   .then(([ko,en])=>({slug:f.replace(/\.md$/,""),key:ko.project,date:ko.date,ko,en,awards:[]})))))
 .then(all=>{notes=all.sort((a,b)=>b.date.localeCompare(a.date));
   awards.forEach(a=>{const n=notes.find(n=>n.slug===a.note);if(n)n.awards.push(a)});renderAwards();renderFilter();render();
