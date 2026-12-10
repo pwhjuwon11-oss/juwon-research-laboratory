@@ -13,9 +13,10 @@ document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
 
 document.querySelectorAll(".lang").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll(".lang").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
-  const lang=btn.dataset.lang; document.documentElement.lang=lang;
+  const lang=btn.dataset.lang; document.documentElement.lang=lang; localStorage.setItem("jrl-lang",lang);
   document.querySelectorAll("[data-ko][data-en]").forEach(el=>el.innerHTML=el.dataset[lang]);
 }));
+if(localStorage.getItem("jrl-lang")==="en"){const b=document.querySelector('.lang[data-lang="en"]');if(b)b.click()}
 
 const modal=document.getElementById("modal");
 function openModal(){modal.classList.add("open");modal.setAttribute("aria-hidden","false")}
