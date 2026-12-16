@@ -77,3 +77,15 @@
 .read-status.reading{background:#e7eef7}
 .read-status.done{background:#183b66;color:#fff}
 @media(max-width:520px){.read-item{grid-template-columns:90px 1fr;gap:16px}.read-status{font-size:10px;padding:3px 6px}}
+.hist-period{margin-top:56px}
+.hist-period header{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #111;padding-bottom:12px}
+.hist-period h3{font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.03em;margin:0}
+.hist-period header span{font-size:12px;letter-spacing:.1em;color:#666}
+.hist-period ol{list-style:none;padding:0;margin:0}
+.hist-item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid #d1d1cc;position:relative}
+.hist-item time{font-size:12px;letter-spacing:.06em;color:#183b66;font-weight:600;padding-top:3px}
+.hist-item time.tbd{color:#999;font-weight:400}
+.hist-item p{margin:0;line-height:1.7}
+.hist-item p a{font-size:11px;letter-spacing:.08em;color:#183b66;text-decoration:none;border-bottom:1px solid #183b66;margin-left:6px;white-space:nowrap}
+@media(max-width:520px){.hist-item{grid-template-columns:1fr;gap:4px}}
+@media(max-width:520px){.topbar{padding:0 12px}.brand strong{font-size:22px}.topnav .navlink{font-size:8px;padding:4px 2px;letter-spacing:.04em}.topnav .lang{padding:4px 2px}.index-btn{margin-left:4px!important}}

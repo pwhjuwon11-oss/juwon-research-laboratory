@@ -43,3 +43,7 @@ JS/CSS를 고치면 HTML 파일 4개(index, notes, awards, media)의 `?v=날짜`
 ```json
 {"title":"책 제목","title_en":"English title","author":"저자","status":"want","why":{"ko":"읽고 싶은 이유","en":"Why"},"link":"https://..."}
 ```
+
+## 이력 (history.json)
+
+`notes/history.json`에 시기(period)별로 항목을 추가합니다. `when`을 `null`로 두면 "시기 확인 중"으로 표시됩니다. `link`를 넣으면 "자세히 ↗" 링크가 붙습니다.

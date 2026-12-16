@@ -104,6 +104,13 @@ function renderReading(){
   readList.innerHTML=items.length?items.map(b=>{const s=b.status||"want",why=b.why?(b.why[lang]||b.why.ko):"";const ttl=lang==="en"&&b.title_en?b.title_en:b.title;
     return `<li class="read-item"><div class="read-side">${b.cover?`<img src="notes/${b.cover}" alt="${esc(ttl)}" loading="lazy">`:""}<span class="read-status ${s}">${t[s]}</span></div><div><h3>${b.link?`<a href="${b.link}" target="_blank" rel="noopener">${esc(ttl)}</a>`:esc(ttl)}</h3>${b.author?`<p class="read-author">${esc(b.author)}</p>`:""}${why?`<p class="read-why">${esc(why)}</p>`:""}</div></li>`}).join(""):`<li class="notes-empty">${t.empty}</li>`;
 }
+let histData=[];
+const historyList=document.getElementById("historyList");
+const HT={ko:{tbd:"시기 확인 중",more:"자세히 ↗"},en:{tbd:"Date TBC",more:"More ↗"}};
+function renderHistory(){
+  if(!historyList)return;const t=HT[lang];
+  historyList.innerHTML=histData.map(p=>`<section class="hist-period"><header><h3>${esc(p.period[lang])}</h3>${p.range?`<span>${p.range}</span>`:""}</header><ol>${p.items.map(it=>`<li class="hist-item ${it.tag||""}"><time class="${it.when?"":"tbd"}">${esc(it.when?it.when[lang]:t.tbd)}</time><p>${esc(it[lang]||it.ko)}${it.link?` <a href="${it.link}">${t.more}</a>`:""}</p></li>`).join("")}</ol></section>`).join("");
+}
 function setLang(l){
   lang=l;localStorage.setItem("jrl-lang",l);document.documentElement.lang=l;
   document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
@@ -113,11 +120,13 @@ function setLang(l){
   if(media.length)renderMedia();
   if(books.length)renderBooks();
   renderReading();
+  renderHistory();
 }
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(lang);
 const load=f=>fetch("notes/"+f).then(r=>r.ok?r.text():null).then(t=>{if(!t)return null;const {meta,body}=parse(t);
   return {date:meta.date||"",title:meta.title||f,project:meta.project||"",summary:meta.summary||"",body}}).catch(()=>null);
+fetch("notes/history.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(h=>{histData=h;renderHistory()});
 fetch("notes/reading.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(b=>{reading=b;renderReading()});
 fetch("notes/books.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(b=>{books=b;renderBooks()});
 fetch("notes/media.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{media=m;renderMedia();return fetch("notes/awards.json")}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{awards=a;return fetch("notes/index.json")}).then(r=>r.json()).then(files=>Promise.all(files.map(f=>Promise.all([load(f),load(f.replace(/\.md$/,".en.md"))])
