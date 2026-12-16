@@ -1,0 +1,39 @@
+[
+  {
+    "period": {"ko": "초등학생 시절", "en": "Elementary School"},
+    "items": [
+      {"when": {"ko": "초1", "en": "Grade 1"}, "ko": "설치미술제 사생대회 금상", "en": "Gold Prize, Installation Art Festival Drawing Contest", "tag": "art"},
+      {"when": {"ko": "초등 저학년", "en": "Early grades"}, "ko": "대한항공 '내가 그린 예쁜 비행기' 대회 2등 (참가자 중 최연소)", "en": "2nd Place, Korean Air 'My Pretty Airplane' Drawing Contest (youngest participant)", "tag": "art"},
+      {"when": null, "ko": "멕시코 세계 어린이 미술대회 달력 그림 30점에 선정, 주한멕시코대사관 초청", "en": "Selected as one of 30 calendar artworks, World Children's Art Contest in Mexico; invited to the Embassy of Mexico in Korea", "tag": "art"},
+      {"when": {"ko": "초2", "en": "Grade 2"}, "ko": "낭송 낭독 대회 출전 (자작 동시 '우리는 보배랍니다')", "en": "Recitation contest with my own poem 'We Are Treasures'", "tag": "speech"},
+      {"when": null, "ko": "디즈니프린세스 아카데미 선발, 세종대왕 소헌왕후대회 본선 인기상", "en": "Selected for Disney Princess Academy; Popularity Award in the finals of the King Sejong & Queen Soheon Contest", "tag": "speech"},
+      {"when": {"ko": "초5", "en": "Grade 5"}, "ko": "탄소중립중점학교 활동", "en": "Carbon Neutral Focus School activities", "tag": "env"},
+      {"when": {"ko": "2022.06.22", "en": "2022.06.22"}, "ko": "청소년환경문화제 발표 「당신의 쓰레기는 재활용되지 않았다」", "en": "Youth Environmental Culture Festival talk, \"Your Trash Was Not Recycled\"", "tag": "env", "link": "media.html"},
+      {"when": {"ko": "초6", "en": "Grade 6"}, "ko": "공간혁신 학생TF, '월평마을 만들기' 운영, 창업대회 참가", "en": "Student task force for school space innovation; ran 'Building Wolpyeong Village'; entered a startup competition", "tag": "lead"},
+      {"when": {"ko": "2022.10.22", "en": "2022.10.22"}, "ko": "1000인의 원탁토론회 발제 「감자튀김과 2060」", "en": "Opening presenter at the 1,000-Person Round Table, \"French Fries and 2060\"", "tag": "env"}
+    ]
+  },
+  {
+    "period": {"ko": "중학생 시절", "en": "Middle School"},
+    "range": "2023–2025",
+    "items": [
+      {"when": {"ko": "2023", "en": "2023"}, "ko": "동아리 '세상을 과학으로 바꾸는 아이들' 창단, 카이스트 사이버 과학영재교육원 수료와 아이디어상", "en": "Founded the club 'Kids Who Change the World with Science'; completed KAIST Cyber Gifted Education Center with an Idea Award", "tag": "science"},
+      {"when": {"ko": "2023–2024", "en": "2023–2024"}, "ko": "기후위기대응단 2년 활동, 청소년환경미디어 서포터즈", "en": "Two years in the Climate Crisis Response Team; Youth Environmental Media Supporters", "tag": "env"},
+      {"when": {"ko": "2023–2024", "en": "2023–2024"}, "ko": "플라스틱 밀도 분류 실험과 플라스틱 스캐너 도전, 리유저블컵 미세플라스틱 연구", "en": "Plastic density classification experiments, a plastic scanner challenge, and research on microplastics from reusable cups", "tag": "science", "link": "notes.html#2023-03-plastic-density-start"},
+      {"when": {"ko": "2024.07", "en": "2024.07"}, "ko": "청소년 과학대장정 조장, 대표로 수료", "en": "Team leader at the Youth Science Expedition; completed as representative", "tag": "science"},
+      {"when": {"ko": "2024.07–08", "en": "2024.07–08"}, "ko": "청소년 철학캠프", "en": "Youth Philosophy Camp", "tag": "lead"},
+      {"when": {"ko": "2024.10", "en": "2024.10"}, "ko": "대만 펑시중학교 국제교류 대표단, e-book 「다음을 기대해」 제작", "en": "Delegate for an international exchange with Fengxi Junior High School in Taiwan; made the e-book \"Looking Forward to Next Time\"", "tag": "lead"},
+      {"when": {"ko": "2025.02.14", "en": "2025.02.14"}, "ko": "LG AI 청소년캠프 2기 합격 (1기는 불합격 후 재도전)", "en": "Accepted to LG AI Youth Camp, Cohort 2 (re-applied after not being selected for Cohort 1)", "tag": "science"},
+      {"when": {"ko": "2025.02.28", "en": "2025.02.28"}, "ko": "첫 책 『시골사는 평범한 중학생의 평범하지 않은 이야기』 출간", "en": "Published my first book, \"The Not-So-Ordinary Story of an Ordinary Middle Schooler from the Countryside\"", "tag": "book", "link": "books.html"},
+      {"when": {"ko": "2025 봄", "en": "Spring 2025"}, "ko": "10주 팀 프로젝트, LG 사이언스파크 최종 발표", "en": "10-week team project; final presentation at LG Science Park", "tag": "science"},
+      {"when": {"ko": "2025 여름", "en": "Summer 2025"}, "ko": "미국 연수 (구글, UC 버클리 GIR, 스탠퍼드 AI 워크숍)", "en": "Study trip to the U.S. (Google, UC Berkeley GIR, Stanford AI workshop)", "tag": "science"}
+    ]
+  },
+  {
+    "period": {"ko": "그 이후", "en": "After That"},
+    "items": [
+      {"when": null, "ko": "글로벌과학대장정 스위스 선발", "en": "Selected for the Global Science Expedition to Switzerland", "tag": "science"},
+      {"when": {"ko": "2026", "en": "2026"}, "ko": "일반고 진학, 플라스틱 연구 계속, 두 번째 책 집필", "en": "Entered high school; continuing plastic research; writing my second book", "tag": "book", "link": "notes.html"}
+    ]
+  }
+]
